@@ -1,1 +1,48 @@
-.
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Companion ♡</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:linear-gradient(135deg,#fce4ec,#f8bbd0);font-family:Arial,sans-serif;display:flex;justify-content:center;align-items:center;padding:20px;color:#663344}
+.container{background:white;width:100%;max-width:450px;padding:35px 25px;border-radius:25px;text-align:center;box-shadow:0 8px 25px #0002}
+h1{font-size:30px}
+p{color:#997080}
+.avatar{font-size:75px;margin:20px}
+.chat-box{background:#fff0f5;padding:15px;border-radius:15px;margin:20px 0;min-height:60px;line-height:1.6}
+input{width:100%;padding:14px;border:1px solid #f0b6ca;border-radius:15px;outline:none;margin-bottom:12px;font-size:15px}
+button{background:#e88ba8;color:white;border:0;padding:13px 25px;border-radius:20px;cursor:pointer;font-size:15px}
+button:hover{background:#d66d91}
+footer{margin-top:25px;font-size:12px;color:#bb879a}
+</style>
+</head>
+<body>
+<div class="container">
+<h1>♡ My Companion ♡</h1>
+<p>Your little corner of happiness.</p>
+<div class="avatar">🌷</div>
+<h2>Hello, welcome back!</h2>
+<div class="chat-box" id="chatBox">Hey! I've been waiting for you. ♡</div>
+<input type="text" id="message" placeholder="Write something..." onkeydown="if(event.key==='Enter')sendMessage()">
+<button onclick="sendMessage()">Send ♡</button>
+<footer>Made with love ♡</footer>
+</div>
+<script>
+function sendMessage(){
+const input=document.getElementById("message");
+const chatBox=document.getElementById("chatBox");
+const message=input.value.trim();
+if(!message){alert("Write something first! ♡");return;}
+chatBox.innerHTML="You: "+escapeHTML(message)+"<br><br>Companion: Hello! Thank you for talking to me. ♡";
+input.value="";
+}
+function escapeHTML(text){
+const div=document.createElement("div");
+div.textContent=text;
+return div.innerHTML;
+}
+</script>
+</body>
+</html>
